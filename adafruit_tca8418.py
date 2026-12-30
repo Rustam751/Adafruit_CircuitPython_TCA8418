@@ -322,7 +322,9 @@ class DigitalInOut:
         """The direction of the pin, works identically to
         the one in `digitalio`
         """
-        return self._dir
+        if self._tca.gpio_direction[self._pin]:
+            return digitalio.Direction.OUTPUT
+        return digitalio.Direction.INPUT
 
     @direction.setter
     def direction(self, val: digitalio.Direction) -> None:
@@ -332,8 +334,6 @@ class DigitalInOut:
             self._tca.gpio_direction[self._pin] = True
         else:
             raise ValueError("Expected INPUT or OUTPUT direction!")
-
-        self._dir = val
 
     @property
     def pull(self) -> Optional[Literal[digitalio.Pull.UP]]:
